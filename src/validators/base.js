@@ -9,6 +9,7 @@
 "use strict";
 
 const { ValidationError } = require("../errors");
+const { isFunction } = require("../utils");
 const _ = require("lodash");
 
 /**
@@ -157,14 +158,6 @@ class BaseValidator {
 	}
 }
 
-module.exports = function ValidatorMiddleware(broker) {
-	if (broker.validator && isFunction(broker.validator.middleware)) {
-		return broker.validator.middleware(broker);
-	}
-
-	return null;
-};
-
 /**
  * Resolve validator for an action.
  * Checks action.validator, then service.validator, then broker.validator.
@@ -180,7 +173,11 @@ function resolveValidator(action, broker) {
 	}
 
 	// 2. Check if service has a default validator
-	if (action.service && action.service.validator && isFunction(action.service.validator.middleware)) {
+	if (
+		action.service &&
+		action.service.validator &&
+		isFunction(action.service.validator.middleware)
+	) {
 		return action.service.validator.middleware(broker);
 	}
 
