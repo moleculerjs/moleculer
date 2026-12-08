@@ -211,12 +211,6 @@ Moleculer is an open source project. It is free to use for your personal or comm
 
 Thank you very much!
 
-# For enterprise
-
-Available as part of the Tidelift Subscription.
-
-The maintainers of moleculer and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open source dependencies you use to build your applications. Save time, reduce risk, and improve code health, while paying the maintainers of the exact dependencies you use. [Learn more.](https://tidelift.com/subscription/pkg/npm-moleculer?utm_source=npm-moleculer&utm_medium=referral&utm_campaign=enterprise&utm_term=repo)
-
 # Documentation
 You can find here [the documentation](https://moleculer.services/docs).
 
@@ -224,8 +218,7 @@ You can find here [the documentation](https://moleculer.services/docs).
 See [CHANGELOG.md](CHANGELOG.md).
 
 # Security contact information
-To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
-Tidelift will coordinate the fix and disclosure.
+To report a security vulnerability, please use GitHub's [private vulnerability reporting](https://github.com/moleculerjs/moleculer/security/advisories/new). Do not open a public issue. See [SECURITY.md](SECURITY.md) for details.
 
 # Contributions
 We welcome you to join in the development of Moleculer. Please read our [contribution guide](http://moleculer.services/docs/contributing.html).
