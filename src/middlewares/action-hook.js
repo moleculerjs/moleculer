@@ -10,8 +10,7 @@
  * @typedef {import("../service")} Service
  */
 
-const _ = require("lodash");
-const { isFunction, isString, match } = require("../utils");
+const { isFunction, isString, match, compact } = require("../utils");
 
 module.exports = function actionHookMiddleware(broker) {
 	function callHook(hook, service, ctx, res) {
@@ -47,7 +46,7 @@ module.exports = function actionHookMiddleware(broker) {
 		if (isString(hooks)) return service && isFunction(service[hooks]) ? service[hooks] : null;
 
 		if (Array.isArray(hooks)) {
-			return _.compact(
+			return compact(
 				hooks.map(h => {
 					if (isString(h)) return service && isFunction(service[h]) ? service[h] : null;
 

@@ -385,7 +385,7 @@ class ServiceBroker {
 	registerMiddlewares(userMiddlewares) {
 		// Register user middlewares
 		if (Array.isArray(userMiddlewares) && userMiddlewares.length > 0) {
-			_.compact(userMiddlewares).forEach(mw => this.middlewares.add(mw));
+			utils.compact(userMiddlewares).forEach(mw => this.middlewares.add(mw));
 		}
 
 		if (this.options.internalMiddlewares) {
@@ -1072,7 +1072,7 @@ class ServiceBroker {
 		let serviceNames = Array.isArray(service) ? service : [service];
 
 		serviceNames = utils.uniq(
-			_.compact(
+			utils.compact(
 				serviceNames.map(x => {
 					if (utils.isPlainObject(x) && x.name) {
 						if (Array.isArray(x.version)) {

@@ -626,9 +626,9 @@ describe("Test utils.polyfillPromise", () => {
 	describe("Test Promise.timeout", () => {
 		/*let clock;
 
-		beforeAll(() => clock = lolex.install());
-		afterAll(() => clock.uninstall());
-		*/
+    beforeAll(() => clock = lolex.install());
+    afterAll(() => clock.uninstall());
+    */
 
 		it("should be resolved", () => {
 			let p = Promise.delay(200)
@@ -799,5 +799,19 @@ describe("Test utils.uniq", () => {
 		expect(utils.uniq([null, null, undefined, undefined])).toEqual([null, undefined]);
 		expect(utils.uniq([null, null])).toEqual([null]);
 		expect(utils.uniq([undefined, undefined])).toEqual([undefined]);
+	});
+});
+
+describe("Test utils.compact", () => {
+	it("should return falsy-free version of an array", () => {
+		expect(utils.compact(["0", "1", "2"])).toEqual(["0", "1", "2"]);
+
+		const anyArr = ["0", true, {}, [], 1, () => {}];
+		expect(utils.compact(anyArr)).toEqual(anyArr);
+
+		expect(utils.compact([false | "" | 0 | null | undefined])).toEqual([]);
+		expect(utils.compact([0n])).toEqual([]);
+		expect(utils.compact(null)).toEqual([]);
+		expect(utils.compact(undefined)).toEqual([]);
 	});
 });

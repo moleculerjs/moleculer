@@ -7,7 +7,7 @@
 "use strict";
 
 const _ = require("lodash");
-const { isPlainObject, isString } = require("./utils");
+const { isPlainObject, isString, compact } = require("./utils");
 const Loggers = require("./loggers");
 
 const noop = () => {};
@@ -66,7 +66,7 @@ class LoggerFactory {
 				opts = [opts];
 			}
 
-			this.appenders = _.compact(opts).map(o => {
+			this.appenders = compact(opts).map(o => {
 				// Built-in shorthand
 				if (isString(o))
 					return Loggers.resolve({ type: o, options: { level: globalLogLevel } });
@@ -131,7 +131,7 @@ class LoggerFactory {
 		const broker = this.broker;
 		const appenders = this.appenders;
 
-		const logHandlers = _.compact(appenders.map(app => app.getLogHandler(bindings)));
+		const logHandlers = compact(appenders.map(app => app.getLogHandler(bindings)));
 		const hasNewLogEntryMiddleware =
 			broker.middlewares && broker.middlewares.registeredHooks.newLogEntry;
 

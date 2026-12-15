@@ -11,7 +11,7 @@ const Exporters = require("./exporters");
 //const AsyncStorage = require("../async-storage");
 const RateLimiter = require("./rate-limiter");
 const Span = require("./span");
-const { isFunction } = require("../utils");
+const { isFunction, compact } = require("../utils");
 
 /**
  * Import types
@@ -104,7 +104,7 @@ class Tracer {
 					? this.opts.exporter
 					: [this.opts.exporter];
 
-				this.exporter = _.compact(exporters).map(r => {
+				this.exporter = compact(exporters).map(r => {
 					const exporter = Exporters.resolve(r);
 					exporter.init(this);
 					return exporter;

@@ -535,6 +535,37 @@ const utils = {
 		const upper = Math.floor(Math.max(a, b));
 
 		return Math.floor(lower + Math.random() * (upper - lower + 1));
+	},
+
+	/**
+	 * Creates an array with all falsey values removed. The values `false`, `null`,
+	 * `0`, `-0`, `0n`, `""`, `undefined`, and `NaN` are falsy.
+	 *
+	 * @static
+	 * @memberOf _
+	 * @since 0.1.0
+	 * @category Array
+	 * @param {Array} array The array to compact.
+	 * @returns {Array} Returns the new array of filtered values.
+	 * @example
+	 *
+	 * _.compact([0, 1, false, 2, '', 3]);
+	 * // => [1, 2, 3]
+	 */
+	compact(array) {
+		const length = array == null ? 0 : array.length;
+		const result = [];
+
+		let index = -1;
+		let resIndex = 0;
+
+		while (++index < length) {
+			let value = array[index];
+			if (value) {
+				result[resIndex++] = value;
+			}
+		}
+		return result;
 	}
 };
 

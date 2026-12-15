@@ -11,7 +11,7 @@ const kleur = require("kleur");
 const BaseDiscoverer = require("./base");
 const { METRIC } = require("../../metrics");
 const Serializers = require("../../serializers");
-const { removeFromArray, randomInt } = require("../../utils");
+const { removeFromArray, randomInt, compact } = require("../../utils");
 const P = require("../../packets");
 const C = require("../../constants");
 
@@ -266,7 +266,7 @@ class Etcd3Discoverer extends BaseDiscoverer {
 			})
 
 			.then(packets => {
-				_.compact(packets).map(packet => {
+				compact(packets).map(packet => {
 					if (packet.sender == this.broker.nodeID) return;
 
 					removeFromArray(prevNodes, packet.sender);
