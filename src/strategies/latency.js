@@ -7,8 +7,8 @@
 
 const _ = require("lodash");
 
-const { random } = require("lodash");
 const BaseStrategy = require("./base");
+const { randomInt } = require("../utils");
 
 /**
  * Import types
@@ -126,7 +126,7 @@ class LatencyStrategy extends BaseStrategy {
 			hosts.map(host => {
 				// TODO: missing concurency: 5, here was bluebird Promise.map
 				// Select a nodeID randomly
-				const nodeID = host.nodeList[random(0, host.nodeList.length - 1)];
+				const nodeID = host.nodeList[randomInt(0, host.nodeList.length - 1)];
 				return this.broker.transit.sendPing(nodeID);
 			})
 		).then(() => {
@@ -232,7 +232,7 @@ class LatencyStrategy extends BaseStrategy {
 				ep = list[i];
 			} else {
 				/* istanbul ignore next */
-				ep = list[random(0, list.length - 1)];
+				ep = list[randomInt(0, list.length - 1)];
 			}
 			const epLatency = this.hostAvgLatency.get(ep.node.hostname);
 
@@ -253,7 +253,7 @@ class LatencyStrategy extends BaseStrategy {
 		}
 
 		// Return a random item (no latency data)
-		return list[random(0, list.length - 1)];
+		return list[randomInt(0, list.length - 1)];
 	}
 }
 

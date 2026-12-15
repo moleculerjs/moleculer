@@ -8,8 +8,8 @@
 
 const _ = require("lodash");
 
-const { random } = require("lodash");
 const BaseStrategy = require("./base");
+const { randomInt } = require("../utils");
 
 /**
  * Import types
@@ -82,7 +82,7 @@ class CpuUsageStrategy extends BaseStrategy {
 			if (count == list.length) {
 				ep = list[i];
 			} else {
-				ep = list[random(0, list.length - 1)];
+				ep = list[randomInt(0, list.length - 1)];
 			}
 			const cpu = ep.node.cpu;
 
@@ -102,7 +102,7 @@ class CpuUsageStrategy extends BaseStrategy {
 		}
 
 		// Return a random item (no CPU usage data)
-		return list[random(0, list.length - 1)];
+		return list[randomInt(0, list.length - 1)];
 	}
 }
 
