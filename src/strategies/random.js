@@ -6,8 +6,8 @@
 
 "use strict";
 
-const { random } = require("lodash");
 const BaseStrategy = require("./base");
+const { randomInt } = require("../utils");
 
 /**
  * Import types
@@ -33,7 +33,7 @@ class RandomStrategy extends BaseStrategy {
 	 * @memberof BaseStrategy
 	 */
 	select(list) {
-		return list[random(0, list.length - 1)];
+		return list[randomInt(0, list.length - 1)];
 	}
 }
 
