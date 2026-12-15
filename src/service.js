@@ -8,7 +8,7 @@
 
 const _ = require("lodash");
 const { ServiceSchemaError, MoleculerError } = require("./errors");
-const { isObject, isFunction, flatten, uniq } = require("./utils");
+const { isObject, isFunction, flatten, uniq, compact } = require("./utils");
 
 /**
  * Import types
@@ -666,7 +666,7 @@ class Service {
 	 * @returns {Object} Merged schema
 	 */
 	mergeSchemaUniqArray(src, target) {
-		return _.uniqWith(_.compact(flatten([src, target])), _.isEqual);
+		return _.uniqWith(compact(flatten([src, target])), _.isEqual);
 	}
 
 	/**
@@ -697,7 +697,7 @@ class Service {
 				const modHook = wrapToArray(src[k][k2]);
 				const resHook = wrapToArray(target[k][k2]);
 
-				target[k][k2] = _.compact(
+				target[k][k2] = compact(
 					flatten(k === "before" ? [resHook, modHook] : [modHook, resHook])
 				);
 			});
@@ -729,7 +729,7 @@ class Service {
 					const modHook = wrapToArray(srcAction.hooks[k]);
 					const resHook = wrapToArray(targetAction.hooks[k]);
 
-					srcAction.hooks[k] = _.compact(
+					srcAction.hooks[k] = compact(
 						flatten(k === "before" ? [resHook, modHook] : [modHook, resHook])
 					);
 				});
@@ -766,7 +766,7 @@ class Service {
 			const modEvent = wrapToHandler(src[k]);
 			const resEvent = wrapToHandler(target[k]);
 
-			let handler = _.compact(
+			let handler = compact(
 				flatten([resEvent ? resEvent.handler : null, modEvent ? modEvent.handler : null])
 			);
 			if (handler.length === 1) handler = handler[0];
@@ -787,7 +787,7 @@ class Service {
 	 * @returns {Object} Merged schema
 	 */
 	mergeSchemaLifecycleHandlers(src, target) {
-		return _.compact(flatten([target, src]));
+		return compact(flatten([target, src]));
 	}
 
 	/**

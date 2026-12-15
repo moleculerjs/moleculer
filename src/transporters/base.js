@@ -10,7 +10,7 @@
 
 const _ = require("lodash");
 const P = require("../packets");
-const { flatten } = require("../utils");
+const { flatten, compact } = require("../utils");
 const { BrokerDisconnectedError } = require("../errors");
 
 /**
@@ -307,7 +307,7 @@ class BaseTransporter {
 						);
 					}
 
-					return this.broker.Promise.all(_.compact(flatten(p)));
+					return this.broker.Promise.all(compact(flatten(p)));
 				})
 			);
 		});

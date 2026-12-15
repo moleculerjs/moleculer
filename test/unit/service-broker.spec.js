@@ -58,6 +58,7 @@ utils.removeFromArray = jest.requireActual("../../src/utils").removeFromArray;
 utils.promiseAllControl = jest.requireActual("../../src/utils").promiseAllControl;
 utils.getConstructorName = jest.requireActual("../../src/utils").getConstructorName;
 utils.isInheritedClass = jest.requireActual("../../src/utils").isInheritedClass;
+utils.compact = jest.requireActual("../../src/utils").compact;
 
 const { protectReject } = require("./utils");
 const path = require("path");

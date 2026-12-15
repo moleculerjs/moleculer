@@ -7,7 +7,7 @@
 "use strict";
 
 const _ = require("lodash");
-const { match, isFunction, isPlainObject, isString } = require("../utils");
+const { match, isFunction, isPlainObject, isString, compact } = require("../utils");
 const METRIC = require("./constants");
 const Types = require("./types");
 const Reporters = require("./reporters");
@@ -88,7 +88,7 @@ class MetricRegistry {
 					? this.opts.reporter
 					: [this.opts.reporter];
 
-				this.reporter = _.compact(reporters).map(r => {
+				this.reporter = compact(reporters).map(r => {
 					const reporter = Reporters.resolve(r);
 					reporter.init(this);
 					return reporter;
