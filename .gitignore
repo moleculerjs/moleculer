@@ -13,3 +13,4 @@ logs/
 
 generated-types/
 dist/
+.claude/settings.local.json
