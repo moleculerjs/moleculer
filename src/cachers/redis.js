@@ -349,6 +349,8 @@ class RedisCacher extends BaseCacher {
 						this.logger.error("Redis result parse error.", err, data);
 						data = this.opts.missingResponse;
 					}
+				} else {
+					data = this.opts.missingResponse;
 				}
 				return { data, ttl };
 			});
