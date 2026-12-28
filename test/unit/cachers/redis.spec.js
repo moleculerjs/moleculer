@@ -657,6 +657,38 @@ describe("Test RedisCacher getWithTTL method", () => {
 			expect(res.data).toBeUndefined();
 		});
 	});
+
+	it("should return undefined if key is not found", () => {
+		mockPipeline.exec = jest.fn(() =>
+			Promise.resolve([
+				[null, null],
+				[null, -2]
+			])
+		);
+		return cacher.getWithTTL(key).then(res => {
+			expect(res.data).toBeUndefined();
+			expect(res.ttl).toBe(-2);
+		});
+	});
+
+	it("should return 'missingResponse' value if key is not found", () => {
+		const MISSING = Symbol("MISSING");
+		cacher.opts.missingResponse = MISSING;
+		mockPipeline.exec = jest.fn(() =>
+			Promise.resolve([
+				[null, null],
+				[null, -2]
+			])
+		);
+		return cacher
+			.getWithTTL(key)
+			.then(res => {
+				expect(res.data).toBe(MISSING);
+			})
+			.finally(() => {
+				cacher.opts.missingResponse = undefined;
+			});
+	});
 });
 
 describe("redlock enabled", () => {
