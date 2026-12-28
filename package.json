@@ -38,7 +38,8 @@
     "release:beta": "npm publish --tag next --access public && git push --follow-tags",
     "tsc": "tsc",
     "tsc:watch": "tsc --watch",
-    "tsd": "tsd"
+    "tsd": "tsd",
+    "prepare": "husky"
   },
   "keywords": [
     "microservice",
@@ -76,6 +77,7 @@
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@gglint/cli": "^0.8.0",
     "@opentelemetry/auto-instrumentations-node": "^0.78.0",
     "@opentelemetry/exporter-metrics-otlp-proto": "^0.220.0",
     "@opentelemetry/exporter-trace-otlp-proto": "^0.220.0",
@@ -104,6 +106,7 @@
     "etcd3": "^1.1.2",
     "fakerator": "^0.3.6",
     "globals": "^17.7.0",
+    "husky": "^9.1.7",
     "ioredis": "^5.11.1",
     "jaeger-client": "^3.19.0",
     "jest": "^29.7.0",
